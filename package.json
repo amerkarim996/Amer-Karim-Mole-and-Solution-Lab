@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-mole-and-solution-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Molar mass from a formula, moles, concentration, dilution and gas volume at STP, by Amer Karim",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
