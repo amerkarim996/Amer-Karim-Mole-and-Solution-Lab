@@ -17,7 +17,7 @@
   // Read a formula such as H2SO4, Ca(OH)2, Al2(SO4)3 or CuSO4.5H2O and add up its mass.
   function parseFormula(text) {
     var s = String(text).replace(/\s+/g, '');
-    if (!s) return { ok: false, reason: 'Type a formula, for example H2SO4.' };
+    if (!s) return { ok: false, reason: 'اكتب صيغة، مثل H2SO4.' };
     var pos = 0, counts = {}, hydrate = null;
     var dot = s.indexOf('.');
     if (dot > 0) { hydrate = s.slice(dot + 1); s = s.slice(0, dot); }
@@ -35,16 +35,16 @@
           pos++;
           var inner = readGroup();
           if (!inner.ok) return inner;
-          if (s.charAt(pos) !== ')') return fail('A bracket is never closed.');
+          if (s.charAt(pos) !== ')') return fail('قوس لم يُغلق.');
           pos++;
           var mult = readNumber();
           Object.keys(inner.counts).forEach(function (k) { local[k] = (local[k] || 0) + inner.counts[k] * mult; });
           continue;
         }
         var m = /^([A-Z][a-z]?)/.exec(s.slice(pos));
-        if (!m) return fail('I cannot read "' + ch + '" in ' + s + '.');
+        if (!m) return fail('لا أستطيع قراءة "' + ch + '" في ' + s + '.');
         var sym = m[1];
-        if (!ATOMS[sym]) return fail('The element ' + sym + ' is not in my table.');
+        if (!ATOMS[sym]) return fail('العنصر ' + sym + ' ليس في جدولي.');
         pos += sym.length;
         var n = readNumber();
         local[sym] = (local[sym] || 0) + n;
@@ -53,15 +53,15 @@
     }
     var res = readGroup();
     if (!res.ok) return res;
-    if (pos !== s.length) return fail('There is something left over at "' + s.slice(pos) + '".');
+    if (pos !== s.length) return fail('بقي شيء في "' + s.slice(pos) + '".');
     counts = res.counts;
     if (hydrate !== null) {
       // the part after the dot is a number of water molecules and the water itself, as in 5H2O
       var hm = /^(\d*)(.+)$/.exec(hydrate);
-      if (!hm) return fail('After the dot, write how many and of what, as in 5H2O.');
+      if (!hm) return fail('بعد النقطة اكتب العدد والماء، مثل 5H2O.');
       var mult = hm[1] ? Number(hm[1]) : 1;
       var h = parseFormula(hm[2]);
-      if (!h.ok) return { ok: false, reason: 'After the dot: ' + h.reason };
+      if (!h.ok) return { ok: false, reason: 'بعد النقطة: ' + h.reason };
       Object.keys(h.counts).forEach(function (k) { counts[k] = (counts[k] || 0) + h.counts[k] * mult; });
     }
     var mass = 0;
@@ -77,14 +77,14 @@
 
   // n = m / M
   function molesFromMass(massG, formula) {
-    if (!fin(massG) || massG < 0) return { ok: false, reason: 'The mass must be zero or more grams.' };
+    if (!fin(massG) || massG < 0) return { ok: false, reason: 'الكتلة يجب أن تكون صفرًا أو أكثر بالجرام.' };
     var m = molarMass(formula);
     if (!m.ok) return m;
     return { ok: true, moles: massG / m.molarMass, molarMass: m.molarMass, mass: massG };
   }
 
   function massFromMoles(moles, formula) {
-    if (!fin(moles) || moles < 0) return { ok: false, reason: 'The number of moles must be zero or more.' };
+    if (!fin(moles) || moles < 0) return { ok: false, reason: 'عدد المولات يجب أن يكون صفرًا أو أكثر.' };
     var m = molarMass(formula);
     if (!m.ok) return m;
     return { ok: true, mass: moles * m.molarMass, molarMass: m.molarMass };
@@ -92,25 +92,25 @@
 
   // c = n / V with V in cm3 (so c is mol/dm3)
   function concentration(moles, volumeCm3) {
-    if (!fin(moles) || moles < 0) return { ok: false, reason: 'The number of moles must be zero or more.' };
-    if (!fin(volumeCm3) || volumeCm3 <= 0) return { ok: false, reason: 'The volume must be more than zero cm3.' };
+    if (!fin(moles) || moles < 0) return { ok: false, reason: 'عدد المولات يجب أن يكون صفرًا أو أكثر.' };
+    if (!fin(volumeCm3) || volumeCm3 <= 0) return { ok: false, reason: 'الحجم يجب أن يكون أكبر من صفر سم³.' };
     var v = volumeCm3 / 1000;
     return { ok: true, concentration: moles / v, volumeDm3: v };
   }
 
   // C1 V1 = C2 V2, solving for the volume of water to add
   function dilute(c1, v1Cm3, c2) {
-    if (!fin(c1) || c1 <= 0) return { ok: false, reason: 'The starting concentration must be more than zero.' };
-    if (!fin(v1Cm3) || v1Cm3 <= 0) return { ok: false, reason: 'The starting volume must be more than zero cm3.' };
-    if (!fin(c2) || c2 <= 0) return { ok: false, reason: 'The wanted concentration must be more than zero.' };
-    if (c2 > c1) return { ok: false, reason: 'Diluting cannot make a solution stronger.' };
+    if (!fin(c1) || c1 <= 0) return { ok: false, reason: 'التركيز الابتدائي يجب أن يكون أكبر من صفر.' };
+    if (!fin(v1Cm3) || v1Cm3 <= 0) return { ok: false, reason: 'الحجم الابتدائي يجب أن يكون أكبر من صفر سم³.' };
+    if (!fin(c2) || c2 <= 0) return { ok: false, reason: 'التركيز المطلوب يجب أن يكون أكبر من صفر.' };
+    if (c2 > c1) return { ok: false, reason: 'التخفيف لا يجعل المحلول أقوى.' };
     var v2 = c1 * v1Cm3 / c2;
     return { ok: true, finalVolumeCm3: v2, waterToAddCm3: v2 - v1Cm3 };
   }
 
   // One mole of gas occupies 22.4 dm3 at STP
   function gasVolume(moles) {
-    if (!fin(moles) || moles < 0) return { ok: false, reason: 'The number of moles must be zero or more.' };
+    if (!fin(moles) || moles < 0) return { ok: false, reason: 'عدد المولات يجب أن يكون صفرًا أو أكثر.' };
     return { ok: true, volumeDm3: moles * 22.4, volumeCm3: moles * 22400 };
   }
 

@@ -31,8 +31,8 @@ test("a formula with water of crystallisation", () => {
 
 test("formulas it cannot read are refused with a reason", () => {
   assert.equal(M.parseFormula("").ok, false);
-  assert.match(M.parseFormula("Xx2").reason, /not in my table/);
-  assert.match(M.parseFormula("Ca(OH2").reason, /bracket/);
+  assert.match(M.parseFormula("Xx2").reason, /ليس في جدولي/);
+  assert.match(M.parseFormula("Ca(OH2").reason, /قوس/);
   assert.equal(M.parseFormula("H2O)").ok, false);
   assert.equal(M.parseFormula("2H2O").ok, false, "a leading number is not part of the formula");
 });

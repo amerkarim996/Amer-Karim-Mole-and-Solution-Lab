@@ -1,5 +1,8 @@
 # Amer Karim — Mole and Solution Lab
 
+The page is Arabic throughout: heading, labels, card captions, the working rows and every refusal message.
+Formulas, symbols and units stay Latin, inside left-to-right spans.
+
 The mole questions from the Thanawiya chemistry paper, worked from the formula
 you type: molar mass, mass to moles, concentration, dilution, and the volume of
 a gas at STP.

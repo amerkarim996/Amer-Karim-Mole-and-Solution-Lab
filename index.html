@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Mole and Solution Lab</title>
+<title>عامر كريم — معمل المول والمحاليل | Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
 *{box-sizing:border-box}
@@ -23,6 +23,7 @@ button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9p
 .out table{border-collapse:collapse;width:100%}
 .out td{padding:5px 8px;border-bottom:1px solid var(--line)}
 .out td:first-child{color:var(--dim);width:46%}
+.out td:last-child{direction:ltr;text-align:right}
 .err{color:#ff8a8a}
 .big{font-size:19px;font-weight:600}
 footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
@@ -30,54 +31,54 @@ footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-s
 </head>
 <body>
 <header>
-  <h1>Mole and Solution Lab</h1>
-  <p>Type a formula and the page adds up its molar mass, then works the mole questions the paper asks: mass to moles, concentration, dilution, and the volume of a gas at STP. Built by Amer Karim for Thanawiya chemistry.</p>
+  <h1>معمل المول والمحاليل</h1>
+  <p>اكتب صيغة فتجمع الصفحة كتلتها المولية، ثم تحل أسئلة المول التي يأتي بها الامتحان: الكتلة إلى مولات، والتركيز، والتخفيف، وحجم الغاز في الظروف القياسية. إعداد المهندس عامر كريم لكيمياء الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. Molar mass</h2>
-    <p class="hint">Formulas as you write them: H2SO4, Ca(OH)2, Al2(SO4)3, CuSO4.5H2O.</p>
+    <h2>١. الكتلة المولية</h2>
+    <p class="hint">الصيغ كما تكتبها: <span class="ltr">H2SO4, Ca(OH)2, Al2(SO4)3, CuSO4.5H2O</span>.</p>
     <div class="row">
-      <label>Formula<input id="f" type="text" value="CuSO4.5H2O"></label>
-      <button id="btnMass">Molar mass</button>
+      <label>الصيغة<input id="f" type="text" value="CuSO4.5H2O"></label>
+      <button id="btnMass">الكتلة المولية</button>
     </div>
     <div class="out" id="outMass"></div>
   </section>
   <section class="card">
-    <h2>2. Mass and moles</h2>
+    <h2>٢. الكتلة والمولات</h2>
     <div class="row">
-      <label>Formula<input id="f2" type="text" value="NaOH"></label>
-      <label>Mass (g)<input id="m2" type="number" step="any" value="4"></label>
-      <button id="btnMoles">Moles from mass</button>
+      <label>الصيغة<input id="f2" type="text" value="NaOH"></label>
+      <label>الكتلة (جم)<input id="m2" type="number" step="any" value="4"></label>
+      <button id="btnMoles">مولات من الكتلة</button>
     </div>
     <div class="out" id="outMoles"></div>
   </section>
   <section class="card">
-    <h2>3. Concentration</h2>
+    <h2>٣. التركيز</h2>
     <div class="row">
-      <label>Moles<input id="n3" type="number" step="any" value="0.5"></label>
-      <label>Volume (cm³)<input id="v3" type="number" step="any" value="250"></label>
-      <button id="btnConc">Concentration</button>
+      <label>المولات<input id="n3" type="number" step="any" value="0.5"></label>
+      <label>الحجم (سم³)<input id="v3" type="number" step="any" value="250"></label>
+      <button id="btnConc">التركيز</button>
     </div>
     <div class="out" id="outConc"></div>
   </section>
   <section class="card">
-    <h2>4. Dilution and gas volume</h2>
+    <h2>٤. التخفيف وحجم الغاز</h2>
     <div class="row">
-      <label>Start concentration (mol/dm³)<input id="c1" type="number" step="any" value="2"></label>
-      <label>Start volume (cm³)<input id="v1" type="number" step="any" value="50"></label>
-      <label>Wanted concentration<input id="c2" type="number" step="any" value="0.5"></label>
-      <button id="btnDil">Dilute</button>
+      <label>التركيز الابتدائي (مول/دسم³)<input id="c1" type="number" step="any" value="2"></label>
+      <label>الحجم الابتدائي (سم³)<input id="v1" type="number" step="any" value="50"></label>
+      <label>التركيز المطلوب<input id="c2" type="number" step="any" value="0.5"></label>
+      <button id="btnDil">خفّف</button>
     </div>
     <div class="out" id="outDil"></div>
     <div class="row">
-      <label>Moles of gas<input id="ng" type="number" step="any" value="1"></label>
-      <button id="btnGas">Volume at STP</button>
+      <label>مولات الغاز<input id="ng" type="number" step="any" value="1"></label>
+      <button id="btnGas">الحجم في الظروف القياسية</button>
     </div>
     <div class="out" id="outGas"></div>
   </section>
 </main>
-<footer>Amer Karim · mole and solution lab · 22.4 dm³ per mole of gas at STP, and the atomic masses on the Thanawiya sheet.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · معمل المول والمحاليل · <span class="ltr">22.4 dm³</span> لكل مول غاز في الظروف القياسية، والكتل الذرية من ورقة الثانوية العامة.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -88,27 +89,27 @@ $('btnMass').onclick = function(){
   var r = MoleLib.parseFormula($('f').value);
   if (!r.ok) { fail($('outMass'), r.reason); return; }
   var parts = Object.keys(r.counts).map(function (k) { return k + ' ' + r.counts[k]; }).join(', ');
-  table($('outMass'), [['Formula', r.text], ['Atoms', parts], ['Molar mass', '<span class="big">' + f(r.molarMass) + ' g/mol</span>']]);
+  table($('outMass'), [['الصيغة', r.text], ['الذرات', parts], ['الكتلة المولية', '<span class="big">' + f(r.molarMass) + ' g/mol</span>']]);
 };
 $('btnMoles').onclick = function(){
   var r = MoleLib.molesFromMass(Number($('m2').value), $('f2').value);
   if (!r.ok) { fail($('outMoles'), r.reason); return; }
-  table($('outMoles'), [['Molar mass', f(r.molarMass) + ' g/mol'], ['Mass', f(r.mass) + ' g'], ['Moles', '<span class="big">' + f(r.moles) + ' mol</span>'], ['Working', 'n = m / M = ' + f(r.mass) + ' / ' + f(r.molarMass)]]);
+  table($('outMoles'), [['الكتلة المولية', f(r.molarMass) + ' g/mol'], ['الكتلة', f(r.mass) + ' g'], ['المولات', '<span class="big">' + f(r.moles) + ' mol</span>'], ['الخطوات', 'n = m / M = ' + f(r.mass) + ' / ' + f(r.molarMass)]]);
 };
 $('btnConc').onclick = function(){
   var r = MoleLib.concentration(Number($('n3').value), Number($('v3').value));
   if (!r.ok) { fail($('outConc'), r.reason); return; }
-  table($('outConc'), [['Volume in dm³', f(r.volumeDm3)], ['Concentration', '<span class="big">' + f(r.concentration) + ' mol/dm³</span>'], ['Working', 'c = n / V = n / ' + f(r.volumeDm3)]]);
+  table($('outConc'), [['الحجم بالدسم³', f(r.volumeDm3)], ['التركيز', '<span class="big">' + f(r.concentration) + ' mol/dm³</span>'], ['الخطوات', 'c = n / V = n / ' + f(r.volumeDm3)]]);
 };
 $('btnDil').onclick = function(){
   var r = MoleLib.dilute(Number($('c1').value), Number($('v1').value), Number($('c2').value));
   if (!r.ok) { fail($('outDil'), r.reason); return; }
-  table($('outDil'), [['Final volume', '<span class="big">' + f(r.finalVolumeCm3) + ' cm³</span>'], ['Water to add', f(r.waterToAddCm3) + ' cm³'], ['Working', 'C1 V1 = C2 V2']]);
+  table($('outDil'), [['الحجم النهائي', '<span class="big">' + f(r.finalVolumeCm3) + ' cm³</span>'], ['الماء المضاف', f(r.waterToAddCm3) + ' cm³'], ['الخطوات', 'C1 V1 = C2 V2']]);
 };
 $('btnGas').onclick = function(){
   var r = MoleLib.gasVolume(Number($('ng').value));
   if (!r.ok) { fail($('outGas'), r.reason); return; }
-  table($('outGas'), [['Volume', '<span class="big">' + f(r.volumeDm3) + ' dm³</span>'], ['In cm³', f(r.volumeCm3) + ' cm³'], ['Rule', 'one mole of any gas occupies 22.4 dm³ at STP']]);
+  table($('outGas'), [['الحجم', '<span class="big">' + f(r.volumeDm3) + ' dm³</span>'], ['بالسنتيمتر المكعب', f(r.volumeCm3) + ' cm³'], ['القاعدة', 'مول واحد من أي غاز يشغل 22.4 دسم³ في الظروف القياسية']]);
 };
 $('btnMass').onclick(); $('btnMoles').onclick(); $('btnConc').onclick(); $('btnDil').onclick(); $('btnGas').onclick();
 </script>
